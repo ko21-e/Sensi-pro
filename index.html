@@ -1,0 +1,378 @@
+# Sensi-pro
+ Professional Free Fire Sensitivity App for Android and iOS
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>SENSI PRO</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #071426;
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 30px 15px;
+  background: linear-gradient(135deg,#102f5e,#071426);
+  border-bottom: 1px solid #244b7c;
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  margin: auto;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  font-weight: bold;
+  background: linear-gradient(135deg,#1684ff,#06316c);
+  box-shadow: 0 0 25px #1684ff66;
+}
+
+header h1 {
+  color: #52a4ff;
+  margin-bottom: 5px;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #b5cce8;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 18px;
+}
+
+.card {
+  background: #10213a;
+  border: 1px solid #25456c;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 19px;
+  color: #5daaff;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #d9eaff;
+}
+
+select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  background: #09182b;
+  border: 1px solid #31577f;
+  color: white;
+  font-size: 15px;
+}
+
+.slider-item {
+  margin: 22px 0;
+}
+
+.slider-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.value {
+  color: #58aaff;
+  font-weight: bold;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: #1684ff;
+  cursor: pointer;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 11px;
+  margin-top: 10px;
+  background: #1475dc;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+.green {
+  background: #087b54;
+}
+
+.gray {
+  background: #263b56;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8099b7;
+  font-size: 12px;
+}
+
+.notice {
+  color: #a9c5e7;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SP</div>
+  <h1>SENSI PRO</h1>
+  <p>إعدادات الحساسية لجميع الألعاب</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+  <h2>🎮 اختيار اللعبة</h2>
+
+  <label>اللعبة</label>
+  <select id="game">
+    <option>PUBG Mobile</option>
+    <option>Free Fire</option>
+    <option>Call of Duty Mobile</option>
+    <option>Fortnite</option>
+    <option>Blood Strike</option>
+    <option>Apex Legends</option>
+    <option>Standoff 2</option>
+    <option>Critical Ops</option>
+    <option>ألعاب أخرى</option>
+  </select>
+
+  <label>نوع الهاتف</label>
+  <select id="device">
+    <option>هاتف ضعيف</option>
+    <option selected>هاتف متوسط</option>
+    <option>هاتف قوي</option>
+    <option>هاتف ألعاب</option>
+  </select>
+
+  <label>أسلوب اللعب</label>
+  <select id="style">
+    <option>سريع</option>
+    <option selected>متوازن</option>
+    <option>دقيق</option>
+  </select>
+</section>
+
+<section class="card">
+  <h2>⚡ إعدادات الحساسية</h2>
+  <div id="sliders"></div>
+
+  <button onclick="generate()">
+    إنشاء الحساسية المقترحة
+  </button>
+
+  <button class="green" onclick="save()">
+    حفظ الإعدادات
+  </button>
+
+  <button class="gray" onclick="load()">
+    تحميل الإعدادات المحفوظة
+  </button>
+
+  <button class="gray" onclick="copySettings()">
+    نسخ الإعدادات
+  </button>
+</section>
+
+<section class="card">
+  <h2>ℹ️ حول التطبيق</h2>
+  <p class="notice">
+    SENSI PRO تطبيق لتخصيص وحفظ إعدادات
+    الحساسية للألعاب المختلفة.
+    يمكنك تعديل القيم وتجربة الإعدادات
+    المناسبة لجهازك.
+  </p>
+  <p class="notice">
+    القيم مقترحة وليست قيماً رسمية،
+    ولا يغيّر التطبيق إعدادات الألعاب تلقائياً.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  SENSI PRO © 2026
+  <br>
+  PRO EDITION
+</footer>
+
+<script>
+
+const names = [
+  "الكاميرا",
+  "النقطة الحمراء",
+  "منظار 2X",
+  "منظار 4X",
+  "منظار القناصة",
+  "النظرة الحرة"
+];
+
+const presets = {
+  "سريع": [180,170,150,130,85,160],
+  "متوازن": [120,110,100,90,60,100],
+  "دقيق": [90,85,75,65,45,80]
+};
+
+const sliders = document.getElementById("sliders");
+
+names.forEach((name,i) => {
+  sliders.innerHTML += `
+    <div class="slider-item">
+      <div class="slider-title">
+        <span>${name}</span>
+        <span class="value" id="value${i}">120</span>
+      </div>
+      <input type="range"
+        id="slider${i}"
+        min="0"
+        max="200"
+        value="120"
+        oninput="updateValue(${i})">
+    </div>
+  `;
+});
+
+function updateValue(i) {
+  const value = document.getElementById("slider"+i).value;
+  document.getElementById("value"+i).textContent = value;
+}
+
+function generate() {
+  const style = document.getElementById("style").value;
+  const values = presets[style];
+
+  values.forEach((v,i) => {
+    document.getElementById("slider"+i).value = v;
+    updateValue(i);
+  });
+
+  alert("تم إنشاء الإعدادات المقترحة!");
+}
+
+function getData() {
+  const values = {};
+
+  names.forEach((name,i) => {
+    values[name] = Number(
+      document.getElementById("slider"+i).value
+    );
+  });
+
+  return {
+    game: document.getElementById("game").value,
+    device: document.getElementById("device").value,
+    style: document.getElementById("style").value,
+    values: values
+  };
+}
+
+function save() {
+  const data = getData();
+
+  localStorage.setItem(
+    "sensi_"+data.game,
+    JSON.stringify(data)
+  );
+
+  alert("تم حفظ إعدادات اللعبة بنجاح!");
+}
+
+function load() {
+  const game = document.getElementById("game").value;
+
+  const saved = localStorage.getItem("sensi_"+game);
+
+  if (!saved) {
+    alert("لا توجد إعدادات محفوظة لهذه اللعبة");
+    return;
+  }
+
+  const data = JSON.parse(saved);
+
+  document.getElementById("device").value = data.device;
+  document.getElementById("style").value = data.style;
+
+  names.forEach((name,i) => {
+    document.getElementById("slider"+i).value =
+      data.values[name];
+
+    updateValue(i);
+  });
+
+  alert("تم تحميل الإعدادات!");
+}
+
+function copySettings() {
+  const data = getData();
+
+  let text = "SENSI PRO\n";
+  text += "Game: "+data.game+"\n";
+  text += "Device: "+data.device+"\n";
+  text += "Style: "+data.style+"\n";
+
+  names.forEach(name => {
+    text += name+": "+data.values[name]+"\n";
+  });
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("تم نسخ الإعدادات!"))
+      .catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  alert("تم نسخ الإعدادات!");
+}
+
+</script>
+
+</body>
+</html>
+
